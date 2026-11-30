@@ -9,7 +9,7 @@ COPY frontend/ ./
 RUN npm run build
 
 # ---------- Stage 2: build the Spring Boot backend ----------
-FROM eclipse-temurin:21-jdk-alpine AS backend-build
+FROM eclipse-temurin:25-jdk-alpine AS backend-build
 WORKDIR /app
 COPY gradlew settings.gradle build.gradle ./
 COPY gradle ./gradle
@@ -20,7 +20,7 @@ COPY --from=frontend-build /app/frontend/dist/capacity-frontend/browser ./src/ma
 RUN ./gradlew bootJar --no-daemon -x test
 
 # ---------- Stage 3: minimal runtime ----------
-FROM eclipse-temurin:21-jre-alpine AS runtime
+FROM eclipse-temurin:25-jre-alpine AS runtime
 RUN addgroup -S app && adduser -S app -G app
 WORKDIR /app
 COPY --from=backend-build /app/build/libs/*-SNAPSHOT.jar app.jar
