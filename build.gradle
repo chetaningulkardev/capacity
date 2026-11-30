@@ -36,7 +36,7 @@ dependencies {
     implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.1.0'
     // Story 7.7: PDF generation. OpenPDF rather than a headless browser — rendering HTML
     // to PDF would mean shipping Chromium alongside a 60 MB jar to lay out one A4 page.
-    implementation 'com.github.librepdf:openpdf:2.0.3'
+    implementation 'com.github.librepdf:openpdf:3.0.5'
 
     // Schema is versioned and reviewable: Hibernate never creates tables.
     // Spring Boot 4 ships Flyway auto-configuration as its own module.
