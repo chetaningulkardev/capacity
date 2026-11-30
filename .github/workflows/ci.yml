@@ -24,7 +24,7 @@ jobs:
           distribution: 'temurin'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       # Docker is present on the GitHub runner, so the Testcontainers suite in
       # PostgresSchemaTests runs here. It skips itself on a machine without Docker, which
@@ -138,7 +138,7 @@ jobs:
           node-version: '22'
 
       - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+        uses: gradle/actions/setup-gradle@v6
 
       # The jar serves the bundle from src/main/resources/static, so the frontend has to
       # be built and copied in before packaging or the suite would test an empty shell.
