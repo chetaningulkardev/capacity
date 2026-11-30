@@ -1,7 +1,7 @@
 plugins {
     id 'java'
     id 'jacoco'
-    id 'org.springframework.boot' version '4.0.5'
+    id 'org.springframework.boot' version '4.2.0'
     id 'io.spring.dependency-management' version '1.1.7'
 }
 
@@ -50,8 +50,8 @@ dependencies {
     // Spring Boot 4 ships each test slice as its own module rather than bundling them in
     // spring-boot-test-autoconfigure, so @DataJpaTest and @WebMvcTest are separate
     // dependencies and neither arrives with spring-boot-starter-test.
-    testImplementation 'org.springframework.boot:spring-boot-data-jpa-test:4.0.5'
-    testImplementation 'org.springframework.boot:spring-boot-webmvc-test:4.0.5'
+    testImplementation 'org.springframework.boot:spring-boot-data-jpa-test:4.2.0'
+    testImplementation 'org.springframework.boot:spring-boot-webmvc-test:4.2.0'
     testImplementation 'org.mockito:mockito-junit-jupiter'
     // Story 3.6: the schema is built by H2 in every other test. These run the same
     // migrations against the engine production uses, so an H2-only assumption fails here
