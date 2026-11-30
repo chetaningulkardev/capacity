@@ -1,0 +1,2040 @@
+/* ==========================================================================
+   Design tokens
+   --------------------------------------------------------------------------
+   Everything visual is named here so a page never has to invent a value.
+   Before this existed the stylesheet carried 24 distinct font sizes, 14
+   spacing values and colours hardcoded in 45 places, which is why dark mode
+   needed a correction for each one — every new literal was a fresh bug.
+
+   Two layers, deliberately:
+     * primitives (--indigo-600, --space-4) — the raw scale, theme-independent
+     * semantic  (--surface, --text, --danger-fg) — what a component asks for
+
+   Components use the semantic layer only. That is what lets dark mode be a
+   redefinition of a dozen variables rather than an override per rule.
+   ========================================================================== */
+
+:root {
+  /* ---- Primitive palette ---------------------------------------------- */
+  --indigo-50: #eef2ff;
+  --indigo-100: #e0e7ff;
+  --indigo-600: #4338ca;
+  --indigo-700: #3730a3;
+
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+
+  --green-50: #dcfce7;
+  --green-600: #16a34a;
+  --green-800: #166534;
+  --amber-50: #fef3c7;
+  --amber-500: #f59e0b;
+  --amber-800: #92400e;
+  --red-50: #fee2e2;
+  --red-600: #dc2626;
+  --red-800: #991b1b;
+  --teal-600: #0f766e;
+  --teal-700: #115e59;
+
+  /* Second tier: used by status chips, calendar bands and story-type tags. */
+  --indigo-500: #6366f1;
+  --violet-100: #ede9fe;
+  --violet-200: #ddd6fe;
+  --violet-700: #6d28d9;
+  --blue-100: #dbeafe;
+  --blue-800: #1e40af;
+  --blue-900: #1e3a8a;
+  --amber-200: #fde68a;
+  --amber-600: #ca8a04;
+  --amber-700: #d97706;
+  --red-200: #fecaca;
+  --green-200: #bbf7d0;
+  --gray-200: #e5e7eb;
+  --white: #ffffff;
+
+  /* Tints used for selected rows and totals, and the deep shades dark mode pairs them with. */
+  --indigo-25: #f0f4ff;
+  --indigo-400: #818cf8;
+  --violet-800: #5b21b6;
+  --violet-950: #4c1d95;
+  --green-950: #14532d;
+  --red-950: #7f1d1d;
+  --amber-950: #78350f;
+  --yellow-50: #fef9c3;
+
+  /* ---- Spacing -------------------------------------------------------- */
+  /* A 4px scale. Anything between two steps is a value somebody guessed. */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+
+  /* ---- Type ----------------------------------------------------------- */
+  /* Six steps, all rem so the browser's own font-size setting is honoured. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+
+  --leading-tight: 1.25;
+  --leading-normal: 1.55;
+
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---- Radius --------------------------------------------------------- */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 999px;
+
+  /* ---- Elevation ------------------------------------------------------ */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.08);
+  --shadow-xl: 0 18px 48px rgba(15, 23, 42, 0.12);
+
+  /* ---- Control sizing --------------------------------------------------
+     Height is a token, not a consequence of padding and font metrics. Buttons
+     previously varied in height depending on their label, and .small set only
+     padding — so two buttons side by side rarely lined up. */
+  --control-height-sm: 32px;
+  --control-height-md: 40px;
+  --control-pad-sm: 0 var(--space-3);
+  --control-pad-md: 0 var(--space-4);
+
+  /* ---- Motion --------------------------------------------------------- */
+  --transition-fast: 0.15s ease;
+
+  /* ---- Semantic: surfaces and text ------------------------------------ */
+  --bg: var(--indigo-50);
+  --card: #ffffff;
+  /* A second surface for table headers, wells and hovered rows. */
+  --surface-sunken: var(--slate-50);
+  --surface-raised: #ffffff;
+  --text: var(--slate-900);
+  --text-strong: var(--slate-900);
+  --muted: var(--slate-600);
+  --text-subtle: var(--slate-500);
+  --border: #dbe3f0;
+  --border-strong: var(--slate-300);
+
+  /* ---- Semantic: brand and states ------------------------------------- */
+  --primary: var(--indigo-600);
+  --primary-strong: var(--indigo-700);
+  --primary-contrast: #ffffff;
+  --secondary: var(--teal-600);
+  --secondary-strong: var(--teal-700);
+
+  --success-bg: var(--green-50);
+  --success-fg: var(--green-800);
+  --success-accent: var(--green-600);
+  --warning-bg: var(--amber-50);
+  --warning-fg: var(--amber-800);
+  --warning-accent: var(--amber-500);
+  --danger-bg: var(--red-50);
+  --danger-fg: var(--red-800);
+  --danger-accent: var(--red-600);
+
+  /* Kept as aliases: existing rules still reference these names. */
+  --ok-bg: var(--success-bg);
+  --ok-text: var(--success-fg);
+  --error-bg: var(--danger-bg);
+  --error-text: var(--danger-fg);
+
+  /* ---- Focus ---------------------------------------------------------- */
+  --focus-ring: 2px solid var(--primary);
+  --focus-offset: 2px;
+}
+
+/* ==========================================================================
+   Keyboard focus
+   --------------------------------------------------------------------------
+   There was not a single :focus-visible rule in this stylesheet, so anyone
+   navigating by keyboard had no idea where they were. This is the one rule
+   that fixes it everywhere at once.
+
+   :focus-visible rather than :focus, so a mouse click does not leave a ring
+   behind — which is the reason people delete focus styles in the first place.
+   ========================================================================== */
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+  border-radius: var(--radius-sm);
+}
+
+/* Respect a user who has asked the system to reduce motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Top Navigation */
+.top-nav {
+  background: linear-gradient(135deg, var(--indigo-600) 0%, var(--indigo-700) 100%);
+  color: white;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.top-nav-left,
+.top-nav-center,
+.top-nav-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.top-nav-center {
+  flex: 1;
+  justify-content: center;
+}
+
+.menu-toggle {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.app-title {
+  margin: 0;
+  font-size: 18px;
+}
+
+.user-name {
+  font-weight: 600;
+}
+
+.user-menu {
+  position: relative;
+}
+
+.profile-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  min-width: 160px;
+  margin-top: 4px;
+}
+
+.dropdown-menu button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border: none;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.dropdown-menu button:hover {
+  background: var(--indigo-25);
+}
+
+.dropdown-menu button.danger-text {
+  color: #b91c1c;
+}
+
+/* Main Layout */
+.main-layout {
+  display: flex;
+  min-height: calc(100vh - 60px);
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  background: var(--slate-50);
+  border-right: 1px solid var(--border);
+  overflow-y: auto;
+  transition: width 0.3s ease;
+}
+
+.sidebar.collapsed {
+  width: 70px;
+}
+
+.sidebar-content {
+  padding: 12px 0;
+}
+
+.menu-section {
+  padding: 8px 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.9rem;
+  text-align: left;
+  transition: all 0.2s ease;
+}
+
+.menu-item:hover {
+  background: var(--indigo-100);
+  color: var(--primary);
+}
+
+.menu-item.active {
+  background: var(--primary);
+  color: white;
+}
+
+/*
+   A fixed cell the icon is centred inside, so every label in the sidebar starts at the
+   same x regardless of how wide its icon draws. `text-align` did that for emoji only by
+   accident — glyph widths varied, so labels shifted by a pixel or two down the column.
+ */
+.menu-icon {
+  flex-shrink: 0;
+  width: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.menu-label {
+  flex: 1;
+}
+
+.expand-icon {
+  flex-shrink: 0;
+  font-size: 12px;
+}
+
+.menu-group {
+  position: relative;
+}
+
+.submenu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease;
+}
+
+.submenu.expanded {
+  max-height: 400px;
+}
+
+.submenu-item {
+  padding-left: 48px !important;
+  font-size: 0.85rem;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  background: radial-gradient(
+    circle at top,
+    var(--indigo-100) 0%,
+    var(--indigo-50) 40%,
+    var(--slate-50) 100%
+  );
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+  background: radial-gradient(circle at top, var(--indigo-100) 0%, var(--bg) 40%, var(--slate-50) 100%);
+  color: var(--text);
+}
+
+.container {
+  max-width: 1240px;
+  margin: 24px auto;
+  padding: 0 16px 24px;
+}
+
+.app-shell {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 1.7rem;
+}
+
+.hero .eyebrow {
+  margin: 0 0 4px;
+  color: var(--primary);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.status {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.status.success {
+  background: var(--ok-bg);
+  color: var(--ok-text);
+}
+
+.status.error {
+  background: var(--error-bg);
+  color: var(--error-text);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+
+.grow {
+  flex: 1;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  min-width: 180px;
+  font-size: 0.86rem;
+  color: var(--slate-700);
+}
+
+input,
+button,
+select {
+  font: inherit;
+  border-radius: var(--radius-md);
+}
+
+input,
+select {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--text);
+}
+
+/* A mouse click should not leave a ring; :focus-visible handles the keyboard. */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 1px;
+  border-color: var(--primary);
+}
+
+/*
+ * Every button is the same height, whatever its label.
+ *
+ * inline-flex with a fixed height and centred content means a one-word button and a
+ * four-word button line up exactly; previously height came from padding plus whatever
+ * the font did, so they did not.
+ */
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  height: var(--control-height-md);
+  padding: var(--control-pad-md);
+  border: 0;
+  background: var(--primary);
+  color: var(--primary-contrast);
+  cursor: pointer;
+  font-weight: var(--weight-semibold);
+  font-size: var(--text-sm);
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+button:hover {
+  background: var(--primary-strong);
+}
+
+button.secondary {
+  background: var(--secondary);
+}
+
+button.secondary:hover {
+  background: var(--secondary-strong);
+}
+
+button.danger {
+  background: var(--danger-accent);
+}
+
+button.danger:hover {
+  background: var(--danger-fg);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: var(--indigo-50);
+  color: var(--indigo-700);
+  font-weight: 600;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.kpi {
+  background: var(--slate-50);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.kpi-title {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.kpi-value {
+  margin: 4px 0 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.sheet-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.sheet-table {
+  min-width: 1700px;
+}
+
+.sheet-table td input,
+.sheet-header-input {
+  min-width: 90px;
+  padding: 6px 8px;
+  font-size: 0.84rem;
+}
+
+.sheet-header-input {
+  width: 100%;
+  font-weight: 600;
+}
+
+.sheet-total-row {
+  background: var(--slate-50);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--gray-200);
+  text-align: left;
+  padding: 10px 8px;
+  font-size: 0.92rem;
+}
+
+thead th {
+  background: var(--slate-50);
+  color: var(--slate-700);
+  font-weight: 700;
+}
+
+h2 {
+  margin: 0 0 12px;
+}
+
+/* ==========================================================================
+   Responsive
+   --------------------------------------------------------------------------
+   There was one breakpoint here for the whole application, so below roughly a
+   tablet the shell simply overflowed: a 250px sidebar sat beside content that
+   had nowhere left to go, and every data table pushed the page sideways.
+
+   Three sizes, each with a reason rather than a round number:
+     1020px — two-column layouts stop fitting side by side
+      840px — the sidebar costs more than it gives; it collapses to icons
+      640px — phone: the sidebar goes away, controls go full width
+   ========================================================================== */
+
+@media (max-width: 1020px) {
+  .grid-2,
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    flex-direction: column;
+  }
+
+  .container {
+    margin: var(--space-4) auto;
+  }
+}
+
+@media (max-width: 840px) {
+  /* Icons only. A quarter of a narrow screen is too much to spend on navigation. */
+  .sidebar {
+    width: 70px;
+  }
+
+  .sidebar .menu-label,
+  .sidebar .expand-icon {
+    display: none;
+  }
+
+  .context-bar .field-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 640px) {
+  /*
+   * The sidebar is hidden rather than shrunk: every page is reachable from the
+   * dashboard tiles and the top bar, so a strip of unlabelled icons would cost
+   * width without earning it.
+   */
+  .sidebar {
+    display: none;
+  }
+
+  .container {
+    padding: 0 var(--space-3) var(--space-4);
+  }
+
+  .card {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+  }
+
+  /* A row of buttons becomes a stack; half-width buttons are hard to hit. */
+  .field-row,
+  .action-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .field-row > button,
+  .action-row > button {
+    width: 100%;
+  }
+
+  /* Row actions stay horizontal: they are already square and small. */
+  .row-actions {
+    flex-direction: row;
+  }
+
+  .top-nav {
+    padding: 0 var(--space-2);
+  }
+
+  .app-title {
+    font-size: var(--text-base);
+  }
+
+  /*
+   * Any table wide enough to need it scrolls inside its own card rather than
+   * stretching the page. Pages migrated to .table-scroll already do this; this
+   * catches the ones that have not been touched yet.
+   */
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* === UI Improvements === */
+.context-bar {
+  background: linear-gradient(135deg, var(--indigo-50) 0%, var(--slate-50) 100%);
+  border-left: 4px solid var(--primary);
+}
+.context-pill {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: white;
+  font-weight: 600;
+  /* The pill and its inner span are both flex rows: without this the icon wrapped onto
+     its own line above the team name, because a pill is narrow and an SVG is a block. */
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.context-pill > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+.user-name {
+  color: white;
+  opacity: 0.9;
+  font-size: 0.9rem;
+}
+.badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.row-selected {
+  background: var(--indigo-25) !important;
+}
+.row-selected td {
+  font-weight: 600;
+}
+.row-editing {
+  background: var(--yellow-50) !important;
+  box-shadow: inset 4px 0 0 #eab308;
+}
+.over-capacity {
+  background: #fef2f2;
+  color: var(--red-600);
+  font-weight: 700;
+}
+.within-capacity {
+  background: #f0fdf4;
+  color: var(--green-600);
+  font-weight: 700;
+}
+body.dark .over-capacity {
+  background: var(--red-950);
+  color: #fca5a5;
+}
+body.dark .within-capacity {
+  background: var(--green-950);
+  color: #86efac;
+}
+.kpi.clickable {
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.kpi.clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(67, 56, 202, 0.15);
+}
+.kpi-sub {
+  margin: 4px 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+/*
+   Row actions sit in a line, never stacked.
+ *
+   This was declared here *and* separately inside three components, and those copies said
+   `flex-wrap: wrap`. Component styles carry Angular's own attribute selector, so they
+   outranked this one and the actions stacked vertically — three 32px buttons in a 54px
+   column. It is the same failure as `.visually-hidden` being declared nine times: a
+   duplicated rule that quietly diverged. One declaration, here.
+ */
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex-wrap: nowrap;
+  /* Stops the flex parent squeezing the column below the width of its buttons. */
+  white-space: nowrap;
+}
+
+/*
+   The actions column takes the width its buttons need and no more.
+ *
+   `width: 1%` is the long-standing way to say "shrink to fit" in a table: auto layout
+   treats it as a minimum and hands the remaining space to the text columns instead. Without
+   it the column got whatever was left over, which was 54px for three 32px buttons.
+ */
+td:has(.row-actions) {
+  width: 1%;
+  white-space: nowrap;
+}
+
+button.small {
+  height: var(--control-height-sm);
+  padding: var(--control-pad-sm);
+  font-size: var(--text-xs);
+}
+
+/*
+ * Inputs and selects share the control height, so a field and the button beside it are
+ * the same size — the commonest place a form looks untidy.
+ */
+input,
+select {
+  min-height: var(--control-height-md);
+}
+
+input.cell-input,
+input.cell-number,
+input.reserved-input,
+.sheet-table input,
+td input[type='number'] {
+  min-height: var(--control-height-sm);
+}
+.alloc-bar {
+  display: inline-block;
+  width: 60px;
+  height: 6px;
+  background: var(--gray-200);
+  border-radius: 3px;
+  overflow: hidden;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.alloc-bar > span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, var(--indigo-600), var(--indigo-500));
+}
+.alloc-bar.large {
+  width: 100%;
+  height: 8px;
+  margin-top: 8px;
+}
+.close-btn {
+  background: transparent !important;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  padding: 0 4px;
+  font-size: 0.9rem;
+  float: right;
+}
+.loading-bar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+  z-index: 99;
+}
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+.member-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 14px;
+}
+.member-card {
+  background: var(--slate-50);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+.member-card h3 {
+  margin: 0 0 10px;
+  color: var(--primary);
+}
+.member-stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 0.9rem;
+}
+.member-stat.highlight {
+  color: var(--primary);
+  font-size: 1rem;
+}
+.member-card hr {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 8px 0;
+}
+.link {
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: underline;
+}
+kbd {
+  background: var(--slate-100);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+/* === Strategic Agile Features === */
+
+/* Toast Notifications - floating */
+.toast-container {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  min-width: 300px;
+  max-width: 400px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: slideIn 0.3s ease;
+  font-weight: 500;
+}
+.toast-success {
+  background: var(--green-50);
+  color: var(--green-800);
+  border-left: 4px solid var(--green-600);
+}
+.toast-error {
+  background: var(--red-50);
+  color: var(--red-800);
+  border-left: 4px solid var(--red-600);
+}
+.toast-icon {
+  font-size: 1.2rem;
+}
+@keyframes slideIn {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Confirmation Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.2s ease;
+}
+.modal {
+  background: white;
+  border-radius: 14px;
+  padding: 24px;
+  max-width: 460px;
+  width: 92%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+  animation: scaleIn 0.2s ease;
+}
+.modal h3 {
+  margin: 0 0 8px;
+  color: var(--text);
+}
+.modal p {
+  margin: 0 0 20px;
+  color: var(--muted);
+}
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes scaleIn {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Sprint Status Badges */
+.status-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.status-planning {
+  background: var(--indigo-100);
+  color: var(--indigo-700);
+}
+.status-active {
+  background: var(--amber-50);
+  color: var(--amber-800);
+}
+.status-completed {
+  background: var(--green-50);
+  color: var(--green-800);
+}
+
+.status-select {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.status-select.status-planning {
+  background: var(--indigo-100);
+  color: var(--indigo-700);
+}
+.status-select.status-active {
+  background: var(--amber-50);
+  color: var(--amber-800);
+}
+.status-select.status-completed {
+  background: var(--green-50);
+  color: var(--green-800);
+}
+
+/* Health Indicators */
+.kpi.health-green {
+  background: linear-gradient(135deg, var(--green-50), var(--green-200));
+  border-left: 4px solid var(--green-600);
+}
+.kpi.health-yellow {
+  background: linear-gradient(135deg, var(--amber-50), var(--amber-200));
+  border-left: 4px solid var(--amber-600);
+}
+.kpi.health-red {
+  background: linear-gradient(135deg, var(--red-50), var(--red-200));
+  border-left: 4px solid var(--red-600);
+}
+
+/* Sprint Summary Header */
+.sprint-summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 16px;
+}
+
+/* Capacity Bars */
+.capacity-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+.capacity-bar-item {
+}
+.bar-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+  color: var(--muted);
+}
+.bar-track {
+  height: 14px;
+  background: var(--gray-200);
+  border-radius: 7px;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 7px;
+  transition: width 0.4s ease;
+}
+.bar-fill.gross {
+  background: linear-gradient(90deg, var(--slate-400), var(--slate-300));
+}
+.bar-fill.net {
+  background: linear-gradient(90deg, var(--indigo-500), var(--indigo-400));
+}
+.bar-fill.effective {
+  background: linear-gradient(90deg, var(--green-600), #4ade80);
+}
+
+/* Empty States */
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+}
+.empty-state p {
+  margin-bottom: 12px;
+}
+
+/* Role badge */
+.role-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--slate-100);
+  color: var(--slate-600);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Velocity */
+.velocity-stat {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+}
+.velocity-high {
+  color: var(--green-600);
+}
+.velocity-mid {
+  /* --amber-600 reads at 2.94:1 on white, below the 4.5:1 AA floor for text this
+     size. --amber-800 is 7.09:1 and still unmistakably amber beside the green and
+     red it sits next to. */
+  color: var(--amber-800);
+}
+.velocity-low {
+  color: var(--red-600);
+}
+
+/* Pill */
+.pill {
+  /* "6 of 6" is one unit of meaning and broke across two lines in a narrow header. */
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  background: var(--indigo-25);
+  color: var(--primary);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* === Sprint Insights v2 === */
+
+/* Theme toggle */
+.theme-toggle {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  color: white !important;
+  padding: 6px 10px !important;
+  border-radius: 8px !important;
+  cursor: pointer;
+  font-size: 1rem;
+}
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.25) !important;
+}
+
+/* ==========================================================================
+   Dark mode
+   --------------------------------------------------------------------------
+   A redefinition of the semantic tokens, not a correction per rule. Anything
+   built on the tokens follows automatically; the rules that remain below are
+   the ones still carrying literal colours, and each is a candidate for
+   deletion as its component is migrated.
+   ========================================================================== */
+
+body.dark {
+  --bg: var(--slate-900);
+  --card: var(--slate-800);
+  --surface-sunken: var(--slate-900);
+  --surface-raised: var(--slate-700);
+  --text: var(--slate-200);
+  --text-strong: var(--white);
+  --muted: var(--slate-400);
+  --text-subtle: var(--slate-400);
+  --border: var(--slate-700);
+  --border-strong: var(--slate-600);
+
+  /* Indigo at full strength vibrates against a dark surface; lift it instead. */
+  --primary: var(--indigo-500);
+  --primary-strong: var(--indigo-400);
+
+  --success-bg: var(--green-950);
+  --success-fg: var(--green-200);
+  --warning-bg: #451a03;
+  --warning-fg: var(--amber-200);
+  --danger-bg: #4c0519;
+  --danger-fg: var(--red-200);
+
+  background: var(--bg);
+  color: var(--text);
+}
+
+body.dark thead th {
+  background: var(--surface-sunken);
+  color: var(--slate-300);
+}
+
+body.dark input,
+body.dark select,
+body.dark textarea {
+  background: var(--surface-sunken);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+body.dark .row-selected {
+  background: var(--blue-900) !important;
+}
+body.dark .row-editing {
+  background: #713f12 !important;
+  box-shadow: inset 4px 0 0 #facc15;
+}
+body.dark .context-bar {
+  background: linear-gradient(135deg, var(--blue-900) 0%, var(--slate-800) 100%);
+}
+body.dark .modal {
+  background: var(--slate-800);
+  color: var(--slate-200);
+}
+body.dark .member-card {
+  background: var(--slate-900);
+  border-color: var(--slate-700);
+}
+body.dark .alloc-bar {
+  background: var(--slate-700);
+}
+body.dark .bar-track {
+  background: var(--slate-700);
+}
+
+/* Daily grid weekend columns */
+.weekend-col {
+  background: #f3f4f6;
+  opacity: 0.7;
+}
+body.dark .weekend-col {
+  background: var(--slate-900);
+  opacity: 0.5;
+}
+.day-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.day-header small {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+.sheet-table input[type='number'] {
+  width: 60px;
+  text-align: center;
+  padding: 4px 6px;
+  font-size: 0.85rem;
+}
+.sheet-table input:disabled {
+  background: transparent;
+  opacity: 0.3;
+}
+
+/* Burndown chart */
+.chart-container {
+  background: var(--slate-50);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 14px;
+}
+body.dark .chart-container {
+  background: var(--slate-900);
+}
+.burndown-svg {
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+}
+.grid-line {
+  stroke: var(--gray-200);
+  stroke-width: 1;
+}
+body.dark .grid-line {
+  stroke: var(--slate-700);
+}
+.ideal-line {
+  stroke: var(--slate-400);
+  stroke-width: 2;
+  stroke-dasharray: 6, 4;
+  fill: none;
+}
+.actual-line {
+  stroke: var(--red-600);
+  stroke-width: 3;
+  fill: none;
+}
+.data-point {
+  fill: var(--red-600);
+}
+.axis-label {
+  font-size: 11px;
+  fill: var(--slate-500);
+}
+body.dark .axis-label {
+  fill: var(--slate-400);
+}
+
+/* === Sprint Insights v3: skills, risks, retro, onboarding === */
+
+/* Skills */
+.skill-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  margin: 2px 2px 2px 0;
+  background: var(--violet-100);
+  color: var(--violet-800);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+body.dark .skill-tag {
+  background: var(--violet-950);
+  color: var(--violet-200);
+}
+
+/* Bulk import card */
+.bulk-import {
+  background: var(--slate-50);
+  border: 2px dashed var(--primary);
+  margin-top: 10px;
+}
+body.dark .bulk-import {
+  background: var(--slate-800);
+}
+.bulk-import textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  font-family: monospace;
+  font-size: 0.9rem;
+}
+body.dark .bulk-import textarea {
+  background: var(--slate-900);
+  color: var(--slate-200);
+}
+
+/* Risk colors */
+.risk-low,
+.status-badge.risk-low {
+  background: var(--green-50);
+  color: var(--green-800);
+}
+.risk-medium,
+.status-badge.risk-medium {
+  background: var(--amber-50);
+  color: var(--amber-800);
+}
+.risk-high,
+.status-badge.risk-high {
+  background: var(--red-50);
+  color: var(--red-800);
+}
+.risk-score-low {
+  color: var(--green-600);
+}
+.risk-score-medium {
+  color: var(--amber-600);
+}
+.risk-score-high {
+  color: var(--red-600);
+  font-weight: 800;
+}
+
+/* Retro */
+.retro-went-well,
+.status-badge.retro-went-well {
+  background: var(--green-50);
+  color: var(--green-800);
+}
+.retro-improve,
+.status-badge.retro-improve {
+  background: var(--blue-100);
+  color: var(--blue-800);
+}
+.retro-stop,
+.status-badge.retro-stop {
+  background: var(--red-50);
+  color: var(--red-800);
+}
+tr.done {
+  opacity: 0.6;
+}
+.strike {
+  text-decoration: line-through;
+}
+
+/* Velocity bars */
+.bar-committed {
+  fill: var(--indigo-500);
+}
+.bar-delivered {
+  fill: var(--green-600);
+}
+
+/* Onboarding modal */
+.onboarding-modal {
+  max-width: 560px;
+}
+.onboarding-step h2 {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+}
+.onboarding-step ul,
+.onboarding-step ol {
+  line-height: 1.9;
+  padding-left: 20px;
+}
+.onboarding-step .shortcuts li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+}
+.onboarding-actions {
+  align-items: center;
+  margin-top: 24px;
+}
+.step-dots {
+  display: flex;
+  gap: 6px;
+  margin: 0 auto;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--slate-300);
+}
+.dot.active {
+  background: var(--primary);
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* Shortcuts modal */
+.shortcuts-modal {
+  max-width: 520px;
+}
+.shortcuts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 16px 0;
+  font-size: 0.9rem;
+}
+.shortcuts-grid > div {
+  padding: 6px 10px;
+  background: var(--slate-50);
+  border-radius: 6px;
+}
+body.dark .shortcuts-grid > div {
+  background: var(--slate-900);
+}
+
+/* === Sprint Stories === */
+.story-form {
+  background: var(--slate-50);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+body.dark .story-form {
+  background: var(--slate-900);
+}
+
+.star-input,
+.stars-display {
+  display: inline-flex;
+  gap: 2px;
+  font-size: 1.2rem;
+  user-select: none;
+}
+.star-input .star {
+  cursor: pointer;
+  color: var(--slate-300);
+  transition: transform 0.1s ease;
+}
+.star-input .star:hover {
+  transform: scale(1.2);
+}
+.stars-display .star {
+  color: var(--slate-300);
+  font-size: 0.95rem;
+}
+.star.filled {
+  color: var(--amber-500);
+}
+
+.story-summary-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.story-type-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.type-story {
+  background: var(--blue-100);
+  color: var(--blue-800);
+}
+.type-bug {
+  background: var(--red-50);
+  color: var(--red-800);
+}
+.type-spike {
+  background: var(--amber-50);
+  color: var(--amber-800);
+}
+.type-tech-debt {
+  background: var(--violet-100);
+  color: var(--violet-800);
+}
+body.dark .type-story {
+  background: var(--blue-900);
+  color: var(--blue-100);
+}
+body.dark .type-bug {
+  background: var(--red-950);
+  color: var(--red-200);
+}
+body.dark .type-spike {
+  background: var(--amber-950);
+  color: var(--amber-200);
+}
+body.dark .type-tech-debt {
+  background: var(--violet-950);
+  color: var(--violet-200);
+}
+
+.story-status-todo {
+  background: var(--slate-100);
+  color: var(--slate-600);
+}
+.story-status-in-progress {
+  background: var(--amber-50);
+  color: var(--amber-800);
+}
+.story-status-done {
+  background: var(--green-50);
+  color: var(--green-800);
+}
+
+.member-group {
+  margin-bottom: 22px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+body.dark .member-group {
+  border-color: var(--slate-700);
+}
+
+.member-group-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.member-group-header h4 {
+  margin: 0;
+  color: var(--primary);
+}
+.member-group-stats {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.load-ok {
+  background: var(--green-50);
+  color: var(--green-800);
+}
+.load-warning {
+  background: var(--amber-50);
+  color: var(--amber-800);
+}
+.load-overload {
+  background: var(--red-50);
+  color: var(--red-800);
+  font-weight: 700;
+}
+
+/* ===========================
+   SPRINT CALENDAR MONTH VIEW
+   =========================== */
+
+.cal-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.cal-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0;
+  flex: 1;
+  text-align: center;
+}
+.cal-legend {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-left: auto;
+}
+.cal-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.cal-legend-item.sprint {
+  background: var(--blue-100);
+  color: var(--blue-800);
+}
+.cal-legend-item.holiday {
+  background: var(--amber-50);
+  color: var(--amber-800);
+}
+.cal-legend-item.today-legend {
+  background: var(--indigo-600);
+  color: white;
+}
+
+/* The 7-column grid */
+/* The month grid is a real <table> now; .cal-grid and .cal-dow were its div scaffolding. */
+
+.cal-cell {
+  background: var(--card);
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow var(--transition-fast);
+}
+.cal-cell:hover {
+  box-shadow: 0 2px 12px rgba(67, 56, 202, 0.12);
+  z-index: 1;
+}
+body.dark .cal-cell {
+  background: var(--slate-800);
+  border-color: var(--slate-700);
+}
+
+.cal-cell.cal-weekend {
+  background: #f9fafb;
+}
+body.dark .cal-cell.cal-weekend {
+  background: var(--slate-900);
+}
+
+/*
+   Days spilling in from the neighbouring month.
+
+   Previously `opacity: 0.38`, which faded the whole cell — every date, sprint band and
+   holiday inside it — to around 2:1 against the page. Opacity cannot distinguish
+   "de-emphasised" from "unreadable": it multiplies through to every descendant, so the
+   sprint names in these cells came out at 1.81:1 where 4.5:1 is the floor.
+
+   A recessed background plus a muted-but-compliant date colour reads as clearly secondary
+   while every element inside stays legible, and the sprint bands keep their own colours.
+*/
+.cal-cell.cal-other-month {
+  background: var(--surface-sunken);
+}
+
+.cal-cell.cal-other-month .cal-date {
+  color: var(--slate-600);
+  font-weight: var(--weight-normal);
+}
+
+.cal-cell.cal-today {
+  border: 2px solid var(--indigo-600);
+  background: var(--indigo-50);
+}
+body.dark .cal-cell.cal-today {
+  background: var(--blue-900);
+  border-color: var(--indigo-500);
+}
+
+.cal-date {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--slate-700);
+  margin-bottom: 3px;
+}
+body.dark .cal-date {
+  color: var(--slate-300);
+}
+.cal-today .cal-date {
+  color: var(--indigo-600);
+  font-size: 0.9rem;
+}
+
+/* Sprint bands */
+.cal-sprint-band {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 5px;
+  margin-bottom: 2px;
+  border-radius: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+  line-height: 1.4;
+}
+.cal-sprint-band.sprint-start {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+.cal-sprint-band.sprint-end {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+/* 6 distinct sprint colors */
+.sprint-color-0 {
+  background: var(--blue-100);
+  color: var(--blue-800);
+}
+.sprint-color-1 {
+  background: var(--green-50);
+  color: var(--green-800);
+}
+.sprint-color-2 {
+  background: var(--amber-50);
+  color: var(--amber-800);
+}
+.sprint-color-3 {
+  background: var(--violet-100);
+  color: var(--violet-800);
+}
+.sprint-color-4 {
+  background: #fce7f3;
+  color: #9d174d;
+}
+.sprint-color-5 {
+  background: #ccfbf1;
+  color: var(--teal-600);
+}
+
+body.dark .sprint-color-0 {
+  background: var(--blue-900);
+  color: #bfdbfe;
+}
+body.dark .sprint-color-1 {
+  background: var(--green-950);
+  color: var(--green-200);
+}
+body.dark .sprint-color-2 {
+  background: var(--amber-950);
+  color: var(--amber-200);
+}
+body.dark .sprint-color-3 {
+  background: var(--violet-950);
+  color: var(--violet-200);
+}
+body.dark .sprint-color-4 {
+  background: #831843;
+  color: #fbcfe8;
+}
+body.dark .sprint-color-5 {
+  background: #134e4a;
+  color: #99f6e4;
+}
+
+/* Holiday bar */
+.cal-holiday-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--amber-800);
+  background: var(--amber-50);
+  border-radius: 3px;
+  padding: 1px 5px;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body.dark .cal-holiday-bar {
+  background: var(--amber-950);
+  color: var(--amber-200);
+}
+
+/* Dot indicators */
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+.dot-holiday {
+  background: var(--warning-accent);
+}
+
+/* ---- Team-access editor -------------------------------------------------
+   A restricted account reaches only the teams ticked here. The list is a plain
+   fieldset so a screen reader announces the legend before the options. */
+.scope-editor {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--space-3);
+  margin: var(--space-2) 0;
+  background: var(--surface-sunken);
+}
+
+.scope-editor legend {
+  padding: 0 var(--space-2);
+  color: var(--muted);
+}
+
+.scope-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+}
+
+label.inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 400;
+}
+
+label.inline input[type='checkbox'] {
+  width: auto;
+  margin: 0;
+}
+
+/* ---- Visually hidden ----------------------------------------------------
+   Text that a screen reader announces but sighted users do not see: a label
+   naming the row a control belongs to, a table caption, the meaning of an icon.
+
+   It lives here rather than in each component because it was declared nine
+   separate times, identically, and a component that forgot it did not fail —
+   it simply rendered the text on screen. Angular's style encapsulation means a
+   component-scoped copy cannot be shared, so global is the only place it works
+   for every template.
+
+   `clip-path` is the modern rule; `clip` is kept for older engines. Not
+   `display: none` or `visibility: hidden`, which remove the text from the
+   accessibility tree as well as from view, defeating the purpose. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---- Icons ---------------------------------------------------------------
+   Icons sit beside text, never on the text baseline.
+
+   An inline SVG is baseline-aligned like a letter, so it hangs low next to
+   capitals and shifts whenever line-height changes. Making every container that
+   holds an icon a flex row takes the icon out of the text flow: alignment is then
+   decided by `align-items: center`, which is exact, rather than by font metrics,
+   which vary per glyph and per platform. That is the whole reason the old emoji
+   never lined up. */
+h1:has(.icon),
+h2:has(.icon),
+h3:has(.icon),
+legend:has(.icon),
+button:has(.icon),
+label:has(.icon),
+.section-title:has(.icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Headings are block-level; inline-flex would collapse them onto the line. */
+h1:has(.icon),
+h2:has(.icon),
+h3:has(.icon),
+.section-title:has(.icon) {
+  display: flex;
+}
+
+/* Buttons already centre their content; this only adds the gap and keeps the
+   icon from stretching. */
+button:has(.icon) {
+  gap: var(--space-2);
+}
+
+/* An icon takes the colour of the text it sits with, including inside a danger
+   button and in dark mode. No second definition needed for either. */
+.icon {
+  color: currentColor;
+}

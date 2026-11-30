@@ -1,0 +1,40 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Local databases, backups and logs
+/data/
+*.mv.db
+*.trace.db
+*.h2.db
+*.db
+*.dump
+*.backup
+*.bak
+*.log
+
+# Build output and generated frontend bundles
+/build/
+/.gradle/
+/node_modules/
+/frontend/node_modules/
+/e2e/node_modules/
+**/node_modules/
+/frontend/.angular/
+/frontend/dist/
+/e2e/test-results/
+/e2e/playwright-report/
+/e2e/playwright/.cache/
+/src/main/resources/static/
+
+# IDE and operating-system files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# Temporary and archive files
+*.tmp
+*.swp
+*.zip

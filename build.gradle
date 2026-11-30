@@ -1,0 +1,127 @@
+plugins {
+    id 'java'
+    id 'jacoco'
+    id 'org.springframework.boot' version '4.0.5'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'dev.chetaningulkar'
+version = '0.0.1-SNAPSHOT'
+description = 'Agile Capacity & Delivery Planning Platform'
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    // JWT via Spring Security's own resource server rather than a third-party library:
+    // signing, parsing, clock skew and algorithm confusion are all handled by code that
+    // is already on the classpath and already audited.
+    implementation 'org.springframework.boot:spring-boot-starter-oauth2-resource-server'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+
+    // SecurityConfig already permits /swagger-ui/** and /v3/api-docs/** in the dev
+    // profile; without this dependency those paths simply 404.
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.1.0'
+    // Story 7.7: PDF generation. OpenPDF rather than a headless browser — rendering HTML
+    // to PDF would mean shipping Chromium alongside a 60 MB jar to lay out one A4 page.
+    implementation 'com.github.librepdf:openpdf:2.0.3'
+
+    // Schema is versioned and reviewable: Hibernate never creates tables.
+    // Spring Boot 4 ships Flyway auto-configuration as its own module.
+    implementation 'org.springframework.boot:spring-boot-starter-flyway'
+    runtimeOnly 'org.flywaydb:flyway-database-postgresql'
+
+    runtimeOnly 'com.h2database:h2'
+    runtimeOnly 'org.postgresql:postgresql'
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    // Spring Boot 4 ships each test slice as its own module rather than bundling them in
+    // spring-boot-test-autoconfigure, so @DataJpaTest and @WebMvcTest are separate
+    // dependencies and neither arrives with spring-boot-starter-test.
+    testImplementation 'org.springframework.boot:spring-boot-data-jpa-test:4.0.5'
+    testImplementation 'org.springframework.boot:spring-boot-webmvc-test:4.0.5'
+    testImplementation 'org.mockito:mockito-junit-jupiter'
+    // Story 3.6: the schema is built by H2 in every other test. These run the same
+    // migrations against the engine production uses, so an H2-only assumption fails here
+    // rather than on a deployment.
+    testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+    testImplementation platform('org.testcontainers:testcontainers-bom:1.20.4')
+    testImplementation 'org.testcontainers:junit-jupiter'
+    testImplementation 'org.testcontainers:postgresql'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+
+jacoco {
+    // Must understand the bytecode emitted by the toolchain JDK.
+    toolVersion = '0.8.13'
+}
+
+tasks.named('jacocoTestReport') {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+    // Configuration, DTOs and the bootstrap class carry no branching logic worth gating on.
+    classDirectories.setFrom(
+            fileTree(dir: "$buildDir/classes/java/main", exclude: [
+                    '**/config/**',
+                    '**/api/dto/**',
+                    '**/CapacityPlannerApplication.class'
+            ])
+    )
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
+
+tasks.named('jacocoTestCoverageVerification') {
+    dependsOn jacocoTestReport
+    classDirectories.setFrom(
+            fileTree(dir: "$buildDir/classes/java/main", exclude: [
+                    '**/config/**',
+                    '**/api/dto/**',
+                    '**/CapacityPlannerApplication.class'
+            ])
+    )
+    violationRules {
+        // A floor that prevents regression rather than an aspirational target.
+        rule {
+            limit {
+                counter = 'LINE'
+                minimum = 0.65
+            }
+        }
+        // The capacity formula is the heart of the product — hold it to a higher bar.
+        rule {
+            element = 'CLASS'
+            includes = ['dev.chetaningulkar.capacity.service.CapacityPlanningService']
+            limit {
+                counter = 'LINE'
+                minimum = 0.90
+            }
+        }
+    }
+}
+
+tasks.named('check') {
+    dependsOn jacocoTestCoverageVerification
+}

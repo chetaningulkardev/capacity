@@ -1,0 +1,68 @@
+name: Bug report
+description: Something behaves incorrectly
+title: "fix: "
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: A clear description of the incorrect behaviour.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Sprint Planning
+        2. Add a member with 50% allocation
+        3. ...
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Backend (API / capacity calculation)
+        - Frontend (Angular UI)
+        - Reporting / CSV export
+        - Security / authentication
+        - Build, Docker or CI
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      placeholder: main @ abc1234
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        OS: macOS 15
+        Java: 21 (Temurin)
+        Node: 22.x
+        Profile: dev
+        Browser: Chrome 140
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or stack trace
+      render: text
+

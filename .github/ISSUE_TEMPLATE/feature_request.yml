@@ -1,0 +1,46 @@
+name: Feature request
+description: Suggest a capability or improvement
+title: "feat: "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What planning problem is not solved today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Desired outcome
+      description: Describe the result, not the implementation.
+    validations:
+      required: true
+
+  - type: textarea
+    id: approach
+    attributes:
+      label: Possible approach
+      description: Optional. Data model, endpoints or UI changes you have in mind.
+
+  - type: input
+    id: backlog
+    attributes:
+      label: Related backlog item
+      description: See docs/BACKLOG.md
+      placeholder: "3.1 — Flyway migrations"
+
+  - type: dropdown
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - Backend
+        - Frontend
+        - Both tiers
+        - Tooling / CI
+    validations:
+      required: true
+
