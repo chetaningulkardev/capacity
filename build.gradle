@@ -33,7 +33,7 @@ dependencies {
 
     // SecurityConfig already permits /swagger-ui/** and /v3/api-docs/** in the dev
     // profile; without this dependency those paths simply 404.
-    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.1.0'
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
     // Story 7.7: PDF generation. OpenPDF rather than a headless browser — rendering HTML
     // to PDF would mean shipping Chromium alongside a 60 MB jar to lay out one A4 page.
     implementation 'com.github.librepdf:openpdf:2.0.3'
